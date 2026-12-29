@@ -4,11 +4,13 @@ import { Calendar, Clock, ShieldCheck, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import providerImage from "@/assets/provider-headshot.png";
 import angelaImage from "@/assets/angela-woodman.jpeg.asset.json";
+import florenceImage from "@/assets/florence-deuel.jpeg.asset.json";
 
 interface ProviderInfo {
-  id: "rebecca" | "angela";
+  id: "rebecca" | "angela" | "florence";
   name: string;
   credentials: string;
+  description?: string;
   image: string;
   imageAlt: string;
   /** Slight zoom to crop letterbox bars from the source photo */
@@ -39,6 +41,15 @@ const providers: ProviderInfo[] = [
     imageZoom: true,
     specialties: ["Depression", "Anxiety", "ADHD", "Bipolar Disorder"],
   },
+  {
+    id: "florence",
+    name: "Florence Deuel",
+    credentials: "PMHNP-BC",
+    description: "Board-certified psychiatric mental health nurse practitioner providing virtual care in Arizona.",
+    image: florenceImage.url,
+    imageAlt: "Portrait of Florence Deuel, PMHNP-BC, board-certified psychiatric mental health nurse practitioner",
+    specialties: ["Psychiatric Evaluation", "Medication Management", "Crisis Care", "Geriatric Psychiatry"],
+  },
 ];
 
 interface Props {
@@ -59,7 +70,7 @@ const ProviderCards = ({ heading, subheading }: Props) => {
             {heading ?? "Meet our board-certified providers"}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            {subheading ?? "Arizona- and Iowa-licensed PMHNPs delivering compassionate virtual psychiatric care."}
+            {subheading ?? "Compassionate virtual psychiatric care. Florence Deuel provides care in Arizona only."}
           </p>
         </div>
 
@@ -111,9 +122,13 @@ const ProviderCards = ({ heading, subheading }: Props) => {
                 </div>
               </div>
 
+              {p.description && (
+                <p className="px-5 sm:px-6 pb-3 text-sm text-muted-foreground">{p.description}</p>
+              )}
+
               <div className="px-5 sm:px-6 pb-3">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-2">
-                  Specialties
+                  {p.id === "florence" ? "Areas of Focus" : "Specialties"}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {p.specialties.map((s) => (
@@ -144,7 +159,7 @@ const ProviderCards = ({ heading, subheading }: Props) => {
 
         <p className="mt-6 text-center text-xs text-muted-foreground inline-flex items-center justify-center gap-1.5 w-full">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-          HIPAA-secure telehealth · Licensed in Arizona and Iowa
+          HIPAA-secure telehealth · Practice serving Arizona and Iowa; Florence Deuel serves Arizona only
         </p>
       </div>
     </section>

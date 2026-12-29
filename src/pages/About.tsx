@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Award, BookOpen, Heart, Users } from "lucide-react";
 import providerImage from "@/assets/provider-headshot.png";
 import angelaImage from "@/assets/angela-woodman.jpeg.asset.json";
+import florenceImage from "@/assets/florence-deuel.jpeg.asset.json";
 import telehealthImage from "@/assets/telehealth-session.webp";
 import sunriseImage from "@/assets/sunrise-field.jpg";
 import SEO from "@/components/SEO";
@@ -153,6 +154,70 @@ const About = () => {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Provider Bio — Florence Deuel */}
+      <section id="florence" className="section-padding scroll-mt-24">
+        <div className="container-narrow mx-auto">
+          <div className="grid md:grid-cols-5 gap-12 items-start">
+            <div className="md:col-span-2">
+              <img
+                src={florenceImage.url}
+                alt="Portrait of Florence Deuel, PMHNP-BC, board-certified psychiatric mental health nurse practitioner"
+                width={640}
+                height={800}
+                loading="lazy"
+                className="rounded-2xl shadow-xl w-full object-cover aspect-[4/5]"
+              />
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-accent font-semibold text-sm uppercase tracking-wider mb-2">Meet Your Provider</p>
+              <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-foreground mb-6">Florence Deuel, PMHNP-BC</h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <p>
+                  Florence Deuel is a board-certified Psychiatric Mental Health Nurse Practitioner providing virtual care to patients in Arizona. With more than 16 years of psychiatric nursing experience, including crisis care and geriatric care, her background in supporting patients through difficult and urgent moments shapes her calm, compassionate approach to care.
+                </p>
+                <p>
+                  Florence believes patients should feel heard and respected at every visit. She begins with a thorough psychiatric evaluation, taking time to understand each patient's experiences, concerns, and goals. From there, she discusses treatment options openly and works collaboratively with each patient to create a personalized treatment plan, which may include medication management.
+                </p>
+                <p>
+                  She understands that taking the first step toward care can feel hard, and she wants patients to know they don't have to navigate it alone. Through virtual visits, Florence makes it easier for Arizona patients to connect from the privacy and comfort of home, without the added stress of travel or waiting rooms.
+                </p>
+                <p>
+                  Florence looks forward to meeting you and supporting you on your path to feeling better.
+                </p>
+              </div>
+              <div className="mt-8">
+                <h3 className="font-heading font-semibold text-foreground mb-3">Areas of Focus</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Psychiatric Evaluation", "Medication Management", "Crisis Care", "Geriatric Psychiatry"].map((s) => (
+                    <span key={s} className="text-xs px-2 py-1 rounded-md bg-secondary text-foreground">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="font-heading font-semibold text-foreground mb-3">Credentials & Background</h3>
+                <ul className="space-y-2">
+                  {[
+                    "Master of Science in Nursing – Walden University",
+                    "Board Certified Psychiatric Mental Health Nurse Practitioner (PMHNP-BC)",
+                    "Licensed in Arizona",
+                    "16+ Years of Psychiatric Nursing Experience",
+                    "Background in Crisis Care and Geriatric Care",
+                  ].map((c) => (
+                    <li key={c} className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Award className="h-4 w-4 text-accent shrink-0" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Button variant="warmCta" className="mt-8" asChild>
+                <a href={SCHEDULING_URL}>Book Appointment</a>
+              </Button>
             </div>
           </div>
         </div>

@@ -115,10 +115,7 @@ const ConditionPage = () => {
       </section>
 
       {/* Providers */}
-      <ProviderCards
-        heading={`Provider who treats ${condition.shortName ?? condition.name}`}
-        subheading="Our PMHNP is accepting new patients across Arizona and Iowa."
-      />
+      <ProviderCards />
 
       {/* FAQ */}
       {condition.faqs.length > 0 && (

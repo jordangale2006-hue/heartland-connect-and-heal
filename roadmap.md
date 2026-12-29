@@ -9,3 +9,5 @@
 - [x] Apply Iowa-only insurance removal and verify tiles, checker, and Arizona preservation
 
 - [x] Replace appointment requests with direct scheduler booking; desktop/mobile clicks and embedded scheduler verified; contact, insurance, and backend records preserved
+
+- [x] Add Arizona-only Florence Deuel with exact portrait and biography; desktop/mobile About and shared cards verified, direct scheduler exercised; no publication
