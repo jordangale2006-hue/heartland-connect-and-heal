@@ -24,8 +24,7 @@ const IowaLaunchSection = () => {
                 psychiatric provider from home. No drive, no months-long waitlist.
               </p>
               <p>
-                <strong className="text-foreground">Insurance:</strong> Wellmark Blue
-                Cross Blue Shield of Iowa, Medicare, Aetna, and Cigna.
+                <strong className="text-foreground">Insurance:</strong> Medicare, Aetna, and Cigna.
               </p>
               <p>
                 <strong className="text-foreground">Also available:</strong> Self-pay,

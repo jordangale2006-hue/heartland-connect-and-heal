@@ -4,10 +4,7 @@ import InsuranceLogoGrid from "./InsuranceLogoGrid";
 import { INSURANCES_BY_STATE } from "@/data/insurances";
 
 const InsuranceLogosStrip = () => {
-  const featuredPlans = [
-    ...INSURANCES_BY_STATE.Arizona.filter((plan) => plan !== "Cashpay"),
-    "Wellmark Blue Cross Blue Shield of Iowa",
-  ];
+  const featuredPlans = INSURANCES_BY_STATE.Arizona.filter((plan) => plan !== "Cashpay");
 
   return (
     <section className="bg-card border-y border-border/50">
@@ -23,6 +20,9 @@ const InsuranceLogosStrip = () => {
             columns="showcase"
             className="w-full max-w-6xl"
           />
+          <p className="text-sm text-muted-foreground text-center">
+            Blue Cross Blue Shield is an Arizona-only insurance option.
+          </p>
           <Link
             to="/book"
             className="text-sm text-primary font-medium hover:underline"
