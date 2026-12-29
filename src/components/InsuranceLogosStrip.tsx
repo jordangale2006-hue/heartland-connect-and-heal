@@ -24,7 +24,7 @@ const InsuranceLogosStrip = () => {
             Blue Cross Blue Shield is an Arizona-only insurance option.
           </p>
           <Link
-            to="/book"
+            to="/contact"
             className="text-sm text-primary font-medium hover:underline"
           >
             Verify my insurance →

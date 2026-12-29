@@ -1,7 +1,7 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Brain, ChevronRight, RotateCcw } from "lucide-react";
-import { useAppointmentDialog } from "./AppointmentDialogProvider";
 
 const QUESTIONS = [
   "In the last few weeks, have you felt persistently sad, anxious, or 'empty'?",
@@ -15,7 +15,6 @@ const PsychiatryQuiz = () => {
   const [step, setStep] = useState(0);
   const [yesCount, setYesCount] = useState(0);
   const [done, setDone] = useState(false);
-  const { open } = useAppointmentDialog();
 
   const answer = (yes: boolean) => {
     const nextYes = yesCount + (yes ? 1 : 0);
@@ -77,8 +76,8 @@ const PsychiatryQuiz = () => {
                 provider can meet with you virtually. Insurance and self-pay options vary by state.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Button variant="warmCta" size="lg" onClick={() => open("quiz")}>
-                  Talk to a Provider <ChevronRight className="h-4 w-4 ml-1" />
+                <Button variant="warmCta" size="lg" asChild>
+                  <a href={SCHEDULING_URL}>Book Appointment <ChevronRight className="h-4 w-4 ml-1" /></a>
                 </Button>
                 <Button variant="ghost" onClick={reset}>
                   <RotateCcw className="h-4 w-4 mr-2" /> Start over

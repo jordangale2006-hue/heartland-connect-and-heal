@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Lock, Phone } from "lucide-react";
@@ -59,7 +60,7 @@ const Header = () => {
             </a>
           </Button>
           <Button variant="warmCta" size="lg" asChild>
-            <Link to="/book">Schedule Appointment</Link>
+            <a href={SCHEDULING_URL}>Book Appointment</a>
           </Button>
         </div>
 
@@ -108,7 +109,7 @@ const Header = () => {
               Patient Portal
             </a>
             <Button variant="warmCta" className="mt-2" asChild>
-              <Link to="/book" onClick={() => setMobileOpen(false)}>Schedule Appointment</Link>
+              <a href={SCHEDULING_URL} onClick={() => setMobileOpen(false)}>Book Appointment</a>
             </Button>
           </nav>
         </div>

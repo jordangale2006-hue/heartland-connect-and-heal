@@ -1,9 +1,9 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ShieldCheck, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import providerImage from "@/assets/provider-headshot.png";
 import angelaImage from "@/assets/angela-woodman.jpeg.asset.json";
-import { useAppointmentDialog } from "@/components/AppointmentDialogProvider";
 
 interface ProviderInfo {
   id: "rebecca" | "angela";
@@ -49,7 +49,6 @@ interface Props {
 }
 
 const ProviderCards = ({ heading, subheading }: Props) => {
-  const { open } = useAppointmentDialog();
 
   return (
     <section className="section-padding">
@@ -129,9 +128,11 @@ const ProviderCards = ({ heading, subheading }: Props) => {
               </div>
 
               <div className="px-5 sm:px-6 pb-5 pt-3 mt-auto flex flex-col sm:flex-row gap-2">
-                <Button variant="warmCta" className="flex-1" onClick={() => open(`provider-${p.id}`)}>
-                  <Calendar className="h-4 w-4 mr-1.5" />
-                  Book with {p.name.split(" ")[0]}
+                <Button variant="warmCta" className="flex-1" asChild>
+                  <a href={SCHEDULING_URL}>
+                    <Calendar className="h-4 w-4 mr-1.5" />
+                    Book Appointment
+                  </a>
                 </Button>
                 <Button variant="outlineWarm" className="flex-1" asChild>
                   <Link to={`/about#${p.id}`}>Read Bio</Link>

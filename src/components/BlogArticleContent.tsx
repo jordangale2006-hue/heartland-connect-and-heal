@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { SCHEDULING_URL } from "@/lib/booking";
 
 interface BlogArticleContentProps {
   content: string;
@@ -19,9 +20,13 @@ const renderInlineLinks = (text: string): ReactNode[] => {
 
     if (index > cursor) nodes.push(text.slice(cursor, index));
     nodes.push(
-      <Link key={`${path}-${index}`} to={path} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
+      path === "/book" ? (
+        <a key={`${path}-${index}`} href={SCHEDULING_URL} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
+          Book Appointment
+        </a>
+      ) : (<Link key={`${path}-${index}`} to={path} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
         {label}
-      </Link>,
+      </Link>),
     );
     cursor = index + match[0].length;
   }
@@ -52,7 +57,7 @@ const BlogArticleContent = ({ content }: BlogArticleContentProps) => {
             return (
               <div key={index} className="not-prose my-10 text-center">
                 <Button asChild variant="warmCta" size="lg" className="h-auto max-w-full whitespace-normal py-3 text-center">
-                  <Link to={path}>{label}</Link>
+                  <a href={SCHEDULING_URL}>Book Appointment</a>
                 </Button>
               </div>
             );

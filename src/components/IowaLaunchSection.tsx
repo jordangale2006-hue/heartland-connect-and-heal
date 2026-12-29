@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MapPin, ShieldCheck, Clock } from "lucide-react";
@@ -61,10 +62,10 @@ const IowaLaunchSection = () => {
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Button variant="warmCta" size="lg" asChild>
-              <Link to="/book" className="inline-flex items-center gap-2">
+              <a href={SCHEDULING_URL} className="inline-flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
-                Book an Iowa appointment →
-              </Link>
+                Book Appointment
+              </a>
             </Button>
             <Button variant="outlineWarm" size="lg" asChild>
               <Link to="/contact">Ask about insurance</Link>

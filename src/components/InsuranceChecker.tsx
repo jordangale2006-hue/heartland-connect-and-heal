@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { SCHEDULING_URL } from "@/lib/booking";
 import { useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -10,14 +12,12 @@ import {
   planStatusMessage,
   type ServiceState,
 } from "@/data/insurances";
-import { useAppointmentDialog } from "./AppointmentDialogProvider";
 
 const NOT_ACCEPTED = ["Arizona AHCCCS", "Arizona Medicaid"];
 
 const InsuranceChecker = () => {
   const [selected, setSelected] = useState<string>("");
   const [state, setState] = useState<ServiceState>("Arizona");
-  const { open } = useAppointmentDialog();
 
   const plans = INSURANCES_BY_STATE[state];
   const isAccepted = plans.includes(selected);
@@ -76,8 +76,8 @@ const InsuranceChecker = () => {
                       ? SELF_PAY_NOTE
                       : PROVIDER_NETWORK_NOTE}
                   </p>
-                  <Button variant="warmCta" size="sm" onClick={() => open("insurance-checker")}>
-                    Request Appointment
+                  <Button variant="warmCta" size="sm" asChild>
+                    <a href={SCHEDULING_URL}>Book Appointment</a>
                   </Button>
                 </div>
               </div>
@@ -93,8 +93,8 @@ const InsuranceChecker = () => {
                   <p className="text-xs text-muted-foreground mb-3">
                     We do offer affordable cash-pay options. Reach out and we'll walk you through pricing.
                   </p>
-                  <Button variant="outlineWarm" size="sm" onClick={() => open("insurance-checker")}>
-                    Ask About Cash Pay
+                  <Button variant="outlineWarm" size="sm" asChild>
+                    <Link to="/contact">Ask About Cash Pay</Link>
                   </Button>
                 </div>
               </div>
@@ -111,8 +111,8 @@ const InsuranceChecker = () => {
                     Some plans may still be covered as out-of-network. Send us a quick request and
                     we'll verify your benefits at no cost.
                   </p>
-                  <Button variant="warmCta" size="sm" onClick={() => open("insurance-checker")}>
-                    Verify My Insurance
+                  <Button variant="warmCta" size="sm" asChild>
+                    <Link to="/contact">Verify My Insurance</Link>
                   </Button>
                 </div>
               </div>

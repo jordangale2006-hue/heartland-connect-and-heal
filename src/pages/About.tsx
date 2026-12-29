@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Button } from "@/components/ui/button";
 import { Award, BookOpen, Heart, Users } from "lucide-react";
 import providerImage from "@/assets/provider-headshot.png";
@@ -193,7 +193,7 @@ const About = () => {
                 Our virtual platform is easy to use and fully HIPAA-compliant, ensuring your privacy and comfort every step of the way.
               </p>
               <Button variant="warmCta" asChild>
-                <Link to="/book">Book a Virtual Session</Link>
+                <a href={SCHEDULING_URL}>Book Appointment</a>
               </Button>
             </div>
             <img src={telehealthImage} alt="Patient having a comfortable telehealth session from home" width={1280} height={864} loading="lazy" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" />

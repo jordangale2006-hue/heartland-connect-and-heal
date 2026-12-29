@@ -1,9 +1,8 @@
 import { Phone, CalendarPlus } from "lucide-react";
 import { useLocation } from "react-router-dom";
-import { useAppointmentDialog } from "./AppointmentDialogProvider";
+import { SCHEDULING_URL } from "@/lib/booking";
 
 const StickyMobileCTA = () => {
-  const { open } = useAppointmentDialog();
   const { pathname } = useLocation();
 
   // Keep the crisis page focused on crisis resources — no booking CTA
@@ -22,12 +21,12 @@ const StickyMobileCTA = () => {
         >
           <Phone className="h-4 w-4" /> Call
         </a>
-        <button
-          onClick={() => open("sticky")}
+        <a
+          href={SCHEDULING_URL}
           className="flex-[2] flex items-center justify-center gap-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm py-3 shadow-sm active:scale-[0.98] transition"
         >
-          <CalendarPlus className="h-4 w-4" /> Request Appointment
-        </button>
+          <CalendarPlus className="h-4 w-4" /> Book Appointment
+        </a>
       </div>
     </div>
   );

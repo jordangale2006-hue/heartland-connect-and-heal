@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import logo from "@/assets/logo.webp";
@@ -36,19 +37,23 @@ const Footer = () => {
                 { label: "Conditions", path: "/conditions" },
                 { label: "Services", path: "/services" },
                 { label: "About", path: "/about" },
-                { label: "Book Appointment", path: "/book" },
+                { label: "Book Appointment", path: SCHEDULING_URL },
                 { label: "Blog", path: "/blog" },
                 { label: "Contact", path: "/contact" },
                 { label: "Careers", path: "/careers" },
                 { label: "Crisis Resources", path: "/crisis" },
               ].map((item) => (
-                <Link
+                item.path === SCHEDULING_URL ? (
+                  <a key={item.path} href={SCHEDULING_URL} className="text-sm text-primary-foreground/70 hover:text-accent transition-colors">
+                    {item.label}
+                  </a>
+                ) : (<Link
                   key={item.path}
                   to={item.path}
                   className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
                 >
                   {item.label}
-                </Link>
+                </Link>)
               ))}
               <a
                 href="https://www.optimantra.com/optimus/om/patient/login?accessPoint=c0tJNlJ2Y2UrYXNXRk5CRTgvMlBOZz09"

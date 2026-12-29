@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import SEO from "@/components/SEO";
 import BlogArticleContent from "@/components/BlogArticleContent";
 import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/structured-data";
+import { SCHEDULING_URL } from "@/lib/booking";
 
 const BLOG_SEO_TITLES: Record<string, string> = {
   "do-i-need-therapy-medication-or-both": "Therapy, Medication, or Both? | Arizona & Iowa",
@@ -26,12 +27,12 @@ const BLOG_RELATED_LINKS: Record<string, { label: string; path: string }[]> = {
   "is-telehealth-psychiatry-right-for-you": [
     { label: "Explore online anxiety treatment", path: "/conditions/anxiety" },
     { label: "Explore online depression treatment", path: "/conditions/depression" },
-    { label: "Request a first visit", path: "/book" },
+    { label: "Book Appointment", path: SCHEDULING_URL },
   ],
   "online-adhd-treatment-care": [
     { label: "Learn about online ADHD treatment", path: "/conditions/adhd" },
     { label: "Explore anxiety treatment", path: "/conditions/anxiety" },
-    { label: "Book an ADHD evaluation", path: "/book" },
+    { label: "Book Appointment", path: SCHEDULING_URL },
   ],
 };
 
@@ -164,9 +165,13 @@ const BlogPost = () => {
             <ul className="space-y-2">
               {BLOG_RELATED_LINKS[post.slug].map((item) => (
                 <li key={item.path}>
-                  <Link to={item.path} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
+                  {item.path === SCHEDULING_URL ? (
+                    <a href={SCHEDULING_URL} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
+                      {item.label}
+                    </a>
+                  ) : (<Link to={item.path} className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">
                     {item.label}
-                  </Link>
+                  </Link>)}
                 </li>
               ))}
             </ul>

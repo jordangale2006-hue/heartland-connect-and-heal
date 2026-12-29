@@ -7,3 +7,5 @@
 - [x] Homepage FAQs: controlled substances + ages; ADHD page FAQ + "ages 6 and older" wording
 
 - [x] Apply Iowa-only insurance removal and verify tiles, checker, and Arizona preservation
+
+- [x] Replace appointment requests with direct scheduler booking; desktop/mobile clicks and embedded scheduler verified; contact, insurance, and backend records preserved

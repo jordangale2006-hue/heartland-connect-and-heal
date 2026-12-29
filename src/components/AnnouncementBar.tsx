@@ -1,5 +1,6 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 
 const STORAGE_KEY = "heartland-iowa-announcement-dismissed";
@@ -37,12 +38,11 @@ const AnnouncementBar = () => {
         <p className="leading-snug">
           <span className="font-semibold">New:</span>{" "}
           Now accepting Iowa patients — Medicare, Aetna, Cigna & self-pay.{" "}
-          <Link
-            to="/book"
+          <a href={SCHEDULING_URL}
             className="font-semibold underline underline-offset-2 hover:text-white/90"
           >
             Book now
-          </Link>
+          </a>
         </p>
         <button
           type="button"

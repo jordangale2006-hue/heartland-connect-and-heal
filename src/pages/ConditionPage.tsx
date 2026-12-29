@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Phone, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -69,7 +70,7 @@ const ConditionPage = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button variant="warmCta" size="lg" asChild>
-              <Link to="/book">Book an Evaluation</Link>
+              <a href={SCHEDULING_URL}>Book Appointment</a>
             </Button>
             <Button variant="outlineWarm" size="lg" asChild>
               <a href="tel:+15205955709">

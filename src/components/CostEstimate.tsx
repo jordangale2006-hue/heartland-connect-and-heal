@@ -38,7 +38,7 @@ const CostEstimate = () => {
         <div className="max-w-3xl mx-auto mt-6 flex items-start gap-2 p-4 rounded-xl bg-accent/10 border border-accent/20">
           <Info className="h-5 w-5 text-accent shrink-0 mt-0.5" />
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Final cost depends on your specific plan, deductible, and visit type. We verify your benefits before your first visit so there are no surprises. <Link to="/book" className="text-primary font-medium hover:underline">Request a verification</Link>.
+            Final cost depends on your specific plan, deductible, and visit type. We verify your benefits before your first visit so there are no surprises. <Link to="/contact" className="text-primary font-medium hover:underline">Request a verification</Link>.
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Users, ChevronRight, Check, ArrowUpRight } from "lucide-react";
@@ -226,7 +227,7 @@ const Services = () => {
                 No commute, no waiting rooms — just compassionate, focused care designed around your schedule and your life.
               </p>
               <Button variant="warmCta" size="lg" asChild>
-                <Link to="/book">Book a Virtual Session</Link>
+                <a href={SCHEDULING_URL}>Book Appointment</a>
               </Button>
             </div>
           </div>
@@ -249,7 +250,7 @@ const Services = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="warmCta" size="lg" asChild>
-              <Link to="/book">Book an Appointment</Link>
+              <a href={SCHEDULING_URL}>Book Appointment</a>
             </Button>
             <Button variant="outlineWarm" size="lg" asChild>
               <Link to="/contact" className="inline-flex items-center gap-2">

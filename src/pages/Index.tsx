@@ -1,3 +1,4 @@
+import { SCHEDULING_URL } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -165,7 +166,7 @@ const Index = () => {
     <main>
       <SEO
         title="Online Psychiatrist Arizona & Iowa | Heartland"
-        description="100% virtual psychiatry and medication management for patients across Arizona and Iowa. Request an online appointment with Heartland today."
+        description="100% virtual psychiatry and medication management for patients across Arizona and Iowa. Book an online appointment with Heartland today."
         path="/"
         jsonLd={faqPageSchema(faqs)}
       />
@@ -191,7 +192,7 @@ const Index = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-6" style={{ animationDelay: "0.3s" }}>
               <Button variant="warmCta" size="lg" className="text-base px-8 py-6" asChild>
-                <Link to="/book">Book Appointment</Link>
+                <a href={SCHEDULING_URL}>Book Appointment</a>
               </Button>
               <Button variant="outlineWarm" size="lg" className="text-base px-8 py-6 border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" asChild>
                 <a href="tel:+15205955709"><Phone className="h-4 w-4 mr-2" />Call (520) 595-5709</a>
@@ -275,9 +276,9 @@ const Index = () => {
                 All of our appointments are conducted through secure, HIPAA-compliant telehealth sessions. No commute, no waiting rooms — just focused, compassionate care designed around your schedule.
               </p>
               <Button variant="warmCta" asChild>
-                <Link to="/book" className="inline-flex items-center gap-2">
-                  Book a Virtual Session <ChevronRight className="h-4 w-4" />
-                </Link>
+                <a href={SCHEDULING_URL} className="inline-flex items-center gap-2">
+                  Book Appointment <ChevronRight className="h-4 w-4" />
+                </a>
               </Button>
             </div>
             <img src={telehealthImage} alt="Patient having a telehealth therapy session from home" width={1280} height={864} loading="lazy" className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" />
@@ -312,7 +313,7 @@ const Index = () => {
             Reaching out is the hardest part — and you've already made it this far. We're here whenever you're ready.
           </p>
           <Button variant="warmCta" size="lg" className="text-base px-8 py-6" asChild>
-            <Link to="/book">Schedule Your Appointment</Link>
+            <a href={SCHEDULING_URL}>Book Appointment</a>
           </Button>
         </div>
       </section>
