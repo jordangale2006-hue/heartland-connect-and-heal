@@ -10,7 +10,6 @@ interface ProviderInfo {
   id: "rebecca" | "angela" | "florence";
   name: string;
   credentials: string;
-  description?: string;
   image: string;
   imageAlt: string;
   /** Slight zoom to crop letterbox bars from the source photo */
@@ -45,7 +44,6 @@ const providers: ProviderInfo[] = [
     id: "florence",
     name: "Florence Deuel",
     credentials: "PMHNP-BC",
-    description: "Board-certified psychiatric mental health nurse practitioner providing virtual care in Arizona.",
     image: florenceImage.url,
     imageAlt: "Portrait of Florence Deuel, PMHNP-BC, board-certified psychiatric mental health nurse practitioner",
     specialties: ["Psychiatric Evaluation", "Medication Management", "Crisis Care", "Geriatric Psychiatry"],
@@ -74,7 +72,7 @@ const ProviderCards = ({ heading, subheading }: Props) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-6 max-w-4xl mx-auto">
           {providers.map((p) => (
             <article
               key={p.id}
@@ -119,12 +117,15 @@ const ProviderCards = ({ heading, subheading }: Props) => {
                       {p.availability}
                     </div>
                   )}
+                  {p.id === "florence" && (
+                    <div className="mt-3">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                        Arizona only
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
-
-              {p.description && (
-                <p className="px-5 sm:px-6 pb-3 text-sm text-muted-foreground">{p.description}</p>
-              )}
 
               <div className="px-5 sm:px-6 pb-3">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-2">
