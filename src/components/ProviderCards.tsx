@@ -119,13 +119,6 @@ const ProviderCards = ({ heading, subheading }: Props) => {
                       {p.availability}
                     </div>
                   )}
-                  {p.id === "florence" && (
-                    <div className="mt-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                        Arizona only
-                      </span>
-                    </div>
-                  )}
                 </div>
               </div>
 
