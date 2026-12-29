@@ -205,6 +205,7 @@ const About = () => {
                     "Master of Science in Nursing – Walden University",
                     "Board Certified Psychiatric Mental Health Nurse Practitioner (PMHNP-BC)",
                     "Licensed in Arizona",
+                    "16+ Years of Psychiatric Nursing Experience",
                     "Background in Crisis Care and Geriatric Care",
                   ].map((c) => (
                     <li key={c} className="flex items-center gap-2 text-sm text-muted-foreground">
