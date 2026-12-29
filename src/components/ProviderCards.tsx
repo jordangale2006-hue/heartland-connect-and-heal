@@ -39,6 +39,7 @@ const providers: ProviderInfo[] = [
       "Portrait of Angela Woodman, PMHNP-BC, board-certified psychiatric mental health nurse practitioner",
     imageZoom: true,
     specialties: ["Depression", "Anxiety", "ADHD", "Bipolar Disorder"],
+    availability: "Typically books within 5–7 days",
   },
   {
     id: "florence",
@@ -47,6 +48,7 @@ const providers: ProviderInfo[] = [
     image: florenceImage.url,
     imageAlt: "Portrait of Florence Deuel, PMHNP-BC, board-certified psychiatric mental health nurse practitioner",
     specialties: ["Psychiatric Evaluation", "Medication Management", "Crisis Care", "Geriatric Psychiatry"],
+    availability: "Typically books within 5–7 days",
   },
 ];
 
